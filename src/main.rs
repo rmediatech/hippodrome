@@ -52,7 +52,22 @@ enum Commands {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let timer = sovereign_telemetry::ExecutionTimer::start();
     let cli = Cli::parse();
+    if let Ok(sst) = sovereign_telemetry::TelemetryEngine::open("hippodrome_telemetry.db", None, 256) {
+        let ev = sovereign_telemetry::TelemetryEvent::new(
+            "hippodrome",
+            "race.cli",
+            "local",
+            "hippodrome-cli",
+            "boot",
+            "hippodrome cli boot",
+            sovereign_telemetry::Severity::Info,
+            sovereign_telemetry::RetentionTier::Ephemeral,
+        )
+        .with_timing(Some(0), timer.elapsed_nanos());
+        sst.record(ev);
+    }
 
     match cli.command {
         Commands::Race {
