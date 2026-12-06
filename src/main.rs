@@ -10,7 +10,7 @@ use std::time::{Duration, Instant};
 #[command(
     name = "hippodrome",
     version,
-    author = "Rick Walker <rick@rmediatech.com>"
+    author = "RMediaTech LLC <rick@rmediatech.com>"
 )]
 #[command(about = "Sovereign Speculative Hedged Racing & Upstream Tournament Engine")]
 struct Cli {

@@ -2,10 +2,10 @@
 name = "hippodrome"
 version = "0.2.0"
 edition = "2021"
-authors = ["Rick Walker <rick@rmediatech.com>"]
+authors = ["RMediaTech LLC <rick@rmediatech.com>"]
 license = "MIT OR Apache-2.0"
 description = "Sovereign speculative hedged racing & upstream tournament engine in pure Rust. Replaces naive round-robin with microsecond fastest-horse concurrency."
-repository = "https://github.com/xuoxod/hippodrome"
+repository = "https://github.com/rmediatech/hippodrome"
 readme = "README.md"
 keywords = ["load-balancing", "hedged-requests", "speculative-concurrency", "dns", "low-latency"]
 categories = ["network-programming", "asynchronous"]
